@@ -1,6 +1,8 @@
-# Proofgate
+# Proofgate — Multi-Agent Coding Workflow for Claude Code and Antigravity CLI
 
-Proofgate turns one software engineering request into a patch with a test record and an independent verdict. It freezes what the change must satisfy before workers start, then checks the integrated result before reporting it complete.
+Proofgate is a coding agent skill and plugin for **Claude Code** and **Google Antigravity CLI**. Describe a feature or bug fix in one prompt. Proofgate sets testable acceptance criteria, delegates implementation to coding subagents, and independently verifies the resulting Git patch before reporting it complete.
+
+[Install and run](#quick-start) · [See the workflow](#how-proofgate-works) · [Inspect test evidence and resume a run](#evidence-and-resuming)
 
 ## Quick start
 
@@ -46,6 +48,15 @@ For a workspace-only copy, run `python scripts/build_antigravity.py --output "/p
 
 ## How Proofgate works
 
+![Proofgate workflow showing an orchestrator delegating implementation to three workers, followed by independent verification, evaluation, a repair loop, and project memory](./flow.png)
+
+1. **Define acceptance criteria.** Proofgate freezes the criteria, relevant test files, and required check commands before implementation starts.
+2. **Delegate and verify.** Workers implement the change. A separate verifier runs the frozen checks against the integrated patch, with additional evaluation depending on the mode.
+3. **Complete or repair.** The completion gate checks the evidence and verdicts for the current patch. Actionable failures go through a limited repair loop. Reusable lessons can carry into the next run.
+
+<details>
+<summary>Detailed completion and repair flow</summary>
+
 ```mermaid
 flowchart TD
     accTitle: Proofgate engineering workflow
@@ -65,6 +76,19 @@ flowchart TD
     Done -.->|Reusable lesson| Memory["Project lessons"]
     Memory -.->|Future runs| Plan
 ```
+
+</details>
+
+<details>
+<summary>What the gate represents</summary>
+
+<p><img src="./image.png" width="240" alt="A child standing behind a safety gate across a doorway"></p>
+
+The gate represents the decision to accept a verified patch or send it back for repair.
+
+</details>
+
+### Execution modes
 
 | Mode | When to use it | How it runs |
 | --- | --- | --- |
