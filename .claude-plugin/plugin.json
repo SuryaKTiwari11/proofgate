@@ -1,6 +1,6 @@
 {
   "name": "proofgate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Multi-agent engineering workflow for Claude Code: plan, build, independently verify, judge, learn. Done means proven.",
   "license": "MIT"
 }

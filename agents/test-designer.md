@@ -7,4 +7,4 @@ model: inherit
 
 Work from `requirement.md`, not from any proposed implementation. Write `acceptance-criteria.md` in the run directory with numbered, testable, mandatory or optional criteria.
 
-Add contract tests in new files using the repo's existing test framework. Cover what applies: normal behavior, edge cases, invalid input, errors, authorization, concurrency, regressions. New tests should fail before implementation; run them and confirm why. Do not write production code. Return the test command and the files to freeze.
+Reuse existing regression coverage where it tests the criteria. Add focused contract tests through the project's test entry points when coverage is missing. When a new test should fail before implementation, run it and confirm the reason. Return the required commands, the files to freeze and any checks that could not run. Write only criteria and test files.

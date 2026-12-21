@@ -1,6 +1,6 @@
 {
   "name": "proofgate",
-  "owner": { "name": "YOUR_GITHUB_USERNAME" },
+  "owner": { "name": "SuryaKTiwari11" },
   "plugins": [
     { "name": "proofgate", "source": "./", "description": "Done means proven: plan, build, verify, judge, learn." }
   ]
