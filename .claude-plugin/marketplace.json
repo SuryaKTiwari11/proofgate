@@ -1,0 +1,7 @@
+{
+  "name": "proofgate",
+  "owner": { "name": "YOUR_GITHUB_USERNAME" },
+  "plugins": [
+    { "name": "proofgate", "source": "./", "description": "Done means proven: plan, build, verify, judge, learn." }
+  ]
+}
